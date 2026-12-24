@@ -7,11 +7,11 @@ import os
 from codyhelp.prompts import explain_prompt, interview_prompt, review_prompt, stacktrace_prompt, leetcode_prompt, gitdiff_prompt, repo_prompt
 import subprocess #for gitdiff command
 
-api_key=os.environ.get("GITHUB_TOKEN")
+api_key=os.environ.get("API_KEY")
 if not api_key:
-    raise EnvironmentError("GITHUB_TOKEN environment variable is not set.")
+    raise EnvironmentError("API_KEY environment variable is not set.")
 
-client = OpenAI(base_url="https://models.inference.ai.azure.com", api_key=api_key)
+client = OpenAI(base_url="https://generativelanguage.googleapis.com/v1beta/openai/", api_key=api_key)
 
 @click.group()
 def main():
@@ -41,7 +41,7 @@ def explain(file, interview):
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gemini-3.5-flash-lite",
             messages=[{"role": "user", "content": prompt}]
         )
 
@@ -70,7 +70,7 @@ def review(file):
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gemini-3.5-flash-lite",
             messages=[{"role": "user", "content": prompt}]
         )
 
@@ -99,7 +99,7 @@ def stacktrace(file):
 
     try:
         response=client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gemini-3.5-flash-lite",
             messages=[{"role":"user", "content":prompt}]
         )
         
@@ -128,7 +128,7 @@ def leetcode(file):
 
     try:
         response=client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gemini-3.5-flash-lite",
             messages=[{"role":"user", "content": prompt}]
         )
 
@@ -153,7 +153,7 @@ def gitdiff():
         click.echo("\n ANALYSING...\n")
         try:
             response = client.chat.completions.create(
-                model="gpt-4o-mini",
+                model="gemini-3.5-flash-lite",
                 messages=[{"role": "user", "content": prompt}]
             )
             click.echo(response.choices[0].message.content)
@@ -187,7 +187,7 @@ def repo():
         click.echo("\n ANALYSING...\n")
         try:
             response = client.chat.completions.create(
-                model="gpt-4o-mini",
+                model="gemini-3.5-flash-lite",
                 messages=[{"role": "user", "content": prompt}]
             )
             click.echo(response.choices[0].message.content)

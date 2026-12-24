@@ -36,10 +36,10 @@ If you already have CodyHelp installed, upgrade to the latest version:
 pip install --upgrade codyhelp
 
 ## Setup
-1. Get a free GitHub Models token at github.com/marketplace/models
-2. Set your token:
-   - Windows: $env:GITHUB_TOKEN="your_token_here"
-   - Mac/Linux: export GITHUB_TOKEN="your_token_here"
+1. Get a free Gemini API key at https://aistudio.google.com/apikey
+2. Set your key:
+   - Windows: $env:API_KEY="your_token_here"
+   - Mac/Linux: export API_KEY="your_token_here"
 3. You're ready to use it!
 
 ## Usage
@@ -86,7 +86,7 @@ Concepts you should know to fully defend this code:
 
 - Python
 - CLI (Command-line interface)
-- Github models
+- Gemini API (OpenAI compatible)
 - Git and Github
 
 ## Future Improvements
